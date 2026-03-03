@@ -1,0 +1,25 @@
+name: examen
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Gestion d'état
+  flutter_riverpod: ^2.5.1
+  
+  # Base de données locale
+  sqflite: ^2.3.0
+  path_provider: ^2.1.2
+  path: ^1.9.0
+
+  # UI & Graphiques
+  fl_chart: ^0.66.0
+  google_fonts: ^6.1.0
+  intl: ^0.19.0           # Pour le formatage des dates et monnaies
+  font_awesome_flutter: ^10.7.0 # Icônes premium pour les catégories
+
+  # Utilitaires
+  uuid: ^4.3.3            # Pour générer des IDs uniques de transactions
+flutter:
+  uses-material-design: true
