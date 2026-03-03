@@ -1,16 +1,42 @@
 # examen
 
-A new Flutter project.
+# 💰 Examen de Flutter - Gestionnaire de Finances Personnelles
 
-## Getting Started
+Ce projet est une application de gestion de finances personnelles développée avec **Flutter**. Elle permet aux utilisateurs de suivre leurs revenus, leurs dépenses et de gérer des budgets mensuels par catégorie.
 
-This project is a starting point for a Flutter application.
+## 🚀 Architecture du Projet (Clean Architecture)
 
-A few resources to get you started if this is your first Flutter project:
+L'application suit les principes de la **Clean Architecture** pour garantir la séparation des responsabilités, la testabilité et la maintenance du code :
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+* **Data Layer** : Implémentation des dépôts, modèles (JSON/Map) et sources de données (SQLite).
+* **Domain Layer** : Entités métier et définitions des interfaces des dépôts (Logique pure).
+* **Presentation Layer** : Interface utilisateur (UI), thèmes et gestion d'état (Widgets Flutter).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## ✨ Fonctionnalités
+
+-   **Gestion des Transactions** : Ajout, modification et suppression des revenus et dépenses.
+-   **Catégories Personnalisables** : Organisation des flux financiers par icônes et couleurs.
+-   **Suivi Budgétaire** : Définition de limites mensuelles par catégorie avec calcul automatique du reste à dépenser.
+-   **Persistance Locale** : Stockage sécurisé des données sur l'appareil via `Sqflite`.
+-   **Interface Moderne** : Design épuré utilisant Google Fonts (Plus Jakarta Sans) et Material 3.
+
+## 🛠️ Stack Technique
+
+-   **Framework** : [Flutter](https://flutter.dev)
+-   **Base de données** : [Sqflite](https://pub.dev/packages/sqflite) (SQLite pour Flutter)
+-   **Design** : Google Fonts & Material 3
+-   **Gestion des dates** : ISO8601 pour la compatibilité SQL
+
+## 📂 Structure des dossiers
+
+```text
+lib/
+├── core/            # Thèmes et configurations globales
+├── data/            # Implémentation (Modèles, DB, Repositories)
+│   ├── datasources/ # SQLite Database Service
+│   ├── models/      # Modèles de données (FromMap/ToMap)
+│   └── repositories/# Logique d'accès aux données
+├── domain/          # Cœur métier (Entités & Contrats)
+│   ├── entities/    # Objets métier simples
+│   └── repositories/# Interfaces des dépôts
+└── main.dart        # Point d'entrée de l'application
